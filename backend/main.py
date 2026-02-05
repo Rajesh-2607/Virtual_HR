@@ -55,6 +55,24 @@ async def serve_frontend():
     return {"message": "Welcome to AI Voice Assistant - Virtual HR Interview System", "version": settings.APP_VERSION}
 
 
+@app.get("/styles.css")
+async def serve_css():
+    """Serve the CSS file."""
+    css_path = os.path.join(FRONTEND_DIR, "styles.css")
+    if os.path.exists(css_path):
+        return FileResponse(css_path, media_type="text/css")
+    raise HTTPException(status_code=404, detail="CSS file not found")
+
+
+@app.get("/app.js")
+async def serve_js():
+    """Serve the JavaScript file."""
+    js_path = os.path.join(FRONTEND_DIR, "app.js")
+    if os.path.exists(js_path):
+        return FileResponse(js_path, media_type="application/javascript")
+    raise HTTPException(status_code=404, detail="JavaScript file not found")
+
+
 # ==================== Interview API Routes ====================
 
 @app.post("/api/interview/start")
