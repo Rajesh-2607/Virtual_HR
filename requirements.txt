@@ -1,0 +1,18 @@
+# AI Voice Assistant - Virtual HR Interview System
+# Python Dependencies
+
+# Core Framework
+fastapi==0.109.0
+uvicorn[standard]==0.27.0
+python-multipart==0.0.6
+
+# Pydantic for data validation
+pydantic==2.5.3
+pydantic-settings==2.1.0
+
+# CORS and HTTP
+starlette==0.35.1
+httpx==0.26.0
+
+# Additional utilities
+python-dotenv==1.0.0
